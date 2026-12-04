@@ -1,7 +1,7 @@
 /** Générique de l'équipe, défilant en perspective après la traversée du portail de fin (retour 2026 → 2046). */
 
-/** Numéro officiel de l'équipe Nuit de l'Info : à renseigner. */
-export const TEAM_NUMBER = 'XX';
+/** Numéro officiel de l'équipe Nuit de l'Info. */
+export const TEAM_NUMBER = '4';
 
 export interface Credits {
   readonly event: string;

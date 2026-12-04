@@ -1,6 +1,6 @@
 # Musée des Réussites de l'Humanité (2006 – 2046)
 
-Projet réalisé pendant la **Nuit de l'Info 2026**.
+Projet réalisé pendant la **Nuit de l'Info 2026** par l'**équipe n° 4**.
 
 - **Établissement** : IUT Gustave Eiffel, Champs-sur-Marne (antenne de Meaux).
 - **MMI 2** : Tom Pelloile, Jérémy Joffin, Sarah Thierry, Maé Nony, Mathias Bara.
@@ -283,11 +283,7 @@ npm run assets     # textures et ciel Poly Haven
 
 ---
 
-## 7. À compléter
-
-- Le numéro officiel de l'équipe, dans `src/core/credits.ts` (`TEAM_NUMBER`), affiché dans le générique.
-
-## 8. Crédits
+## 7. Crédits
 
 - Conception et réalisation : l'équipe de l'IUT Gustave Eiffel citée en tête de ce document.
 - Textures et ciel nocturne : Poly Haven, licence CC0 (détail dans `public/textures/CREDITS.md`).
