@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Musée des Réussites de l'Humanité (2006 – 2046)</title>
+  <meta name="description" content="Expérience unique : saut temporel 2046 → 2026, puis visite guidée de quatre salles holographiques et de la Toyota AE2500 GTV." />
+  <!-- Style critique : fond sombre immédiat et interface masquée tant que DOM, CSS et polices ne sont pas prêts (anti-FOUC). -->
+  <style>html{font-size:125%}html,body{color:#e6f4f1;background:#060b10;height:100%;margin:0;line-height:1.5;overflow:hidden}#app{visibility:hidden}html.ready #app{visibility:visible}#preloader{z-index:200;background:radial-gradient(#0b1620 0%,#04070b 70%);justify-content:center;align-items:center;transition:opacity .7s,visibility .7s;display:flex;position:fixed;inset:0}#preloader.done{opacity:0;visibility:hidden}.pre-card{color:#e6f4f1;text-align:center;width:min(660px,88vw);font-family:Fira Code,Consolas,monospace}.pre-logo{color:#38e8e1;letter-spacing:.5em;text-shadow:0 0 14px #38e8e140;margin-bottom:18px;font-size:.92rem}.pre-title{font-family:Segoe UI,system-ui,sans-serif;font-size:1.725rem;font-weight:600}.pre-sub{color:#7f9ea3;margin:6px 0 26px;font-size:.92rem}.pre-track{background:#38e8e11f;border:1px solid #38e8e147;border-radius:3px;height:6px;overflow:hidden}.pre-bar{background:linear-gradient(90deg,#1fb5c9,#38e8e1);width:0%;height:100%;transition:width .25s;box-shadow:0 0 12px #38e8e1}.pre-row{color:#7f9ea3;justify-content:space-between;gap:16px;margin-top:10px;font-size:.862rem;display:flex}.pre-file{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.pre-pct{color:#38e8e1;font-weight:600}#preloader.failed .pre-pct,#preloader.failed .pre-file{color:#ff7a7a}</style>
+  <script type="module" crossorigin src="./assets/index-BHLQGR57.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Ch6Q4ceD.css">
+</head>
+<body class="loading">
+  <!-- PRÉCHARGEMENT : modèles glTF Draco, textures PBR, HDRI et polices (THREE.LoadingManager) -->
+  <section id="preloader" role="progressbar" aria-label="Chargement du musée" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="pre-card">
+      <div class="pre-logo">CHRONOS-OS</div>
+      <div class="pre-title">Musée des Réussites de l'Humanité</div>
+      <div class="pre-sub">Synchronisation des archives 2006 – 2046</div>
+      <div class="pre-track"><div id="pre-bar" class="pre-bar"></div></div>
+      <div class="pre-row"><span id="pre-file" class="pre-file">Initialisation…</span><span id="pre-pct" class="pre-pct">0 %</span></div>
+    </div>
+  </section>
+
+  <div id="app">
+  <!-- Musée 3D : une seule scène, toujours en mémoire, révélée à la fin de l'intro (aucun chargement). -->
+  <div id="scene" aria-hidden="true"></div>
+  <div id="warp-veil"></div>
+
+
+  <div class="cyber-grid"></div>
+  <div class="scanlines"></div>
+  <div id="flash-overlay"></div>
+
+  <button id="btn-skip" title="Aller directement au musée">Passer l'intro ⏭</button>
+
+  <!-- ÉTAPE 0 : CONNEXION SESSION 2046 -->
+  <section id="login-screen" class="screen">
+    <div class="login-card">
+      <div class="avatar-ring">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#38e8e1" stroke-width="1.8">
+          <path d="M12 11c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/>
+        </svg>
+      </div>
+      <h2 class="login-title">ARCHIVISTE #402</h2>
+      <p class="login-sub">CHRONOS-OS // 03.12.2046</p>
+
+      <div class="input-group">
+        <label for="login-user">Identifiant Neural</label>
+        <input type="text" id="login-user" class="input-box" value="archiviste_2046" readonly />
+      </div>
+      <div class="input-group">
+        <label for="login-pass">Clé de décryptage</label>
+        <input type="password" id="login-pass" class="input-box" placeholder="••••••••••••" />
+      </div>
+      <button id="btn-login" class="btn-login">INITIALISER LA SESSION</button>
+      <div id="login-status" class="login-status"></div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 1 & 2 : BUREAU OS 2046 + FENÊTRE IA -->
+  <section id="desktop-screen" class="screen">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <strong class="os-logo">◈ OS</strong>
+        <span class="os-version">Système Planétaire v14.2</span>
+      </div>
+      <div class="top-bar-right">
+        <span class="badge-ai">AI SYNC</span>
+        <span>3 décembre 2046</span>
+        <span class="power-indicator">⚡ 100%</span>
+      </div>
+    </header>
+
+    <div class="widgets-grid">
+      <div class="widget">
+        <div class="widget-header">
+          <span>Stabilized Climate Indicators</span>
+          <span class="status-teal">● OPTIMAL</span>
+        </div>
+        <div class="metric-row">
+          <div class="metric-box">
+            <div class="metric-label">Atmospheric CO₂</div>
+            <div class="metric-val">320 ppm</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Local Temp Deviation</div>
+            <div class="metric-val amber-text">-0.2°C</div>
+          </div>
+        </div>
+        <div class="progress-item no-margin">
+          <div class="progress-head">
+            <span>Global Biosphere Stabilization</span>
+            <span class="status-teal">99.4%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill teal-fill" style="width: 99.4%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget amber">
+        <div class="widget-header">
+          <span>Clean Energy Metrics</span>
+          <span class="status-amber">● HARMONY</span>
+        </div>
+        <div class="progress-item">
+          <div class="progress-head"><span>Grid Harmony</span><span class="status-amber">98%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 98%;"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-head"><span>Fusion & Quantum Solar Yield</span><span class="status-amber">94%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 94%;"></div></div>
+        </div>
+        <div class="progress-item no-margin">
+          <div class="progress-head"><span>Zero-Waste Circular Industry</span><span class="status-teal">100%</span></div>
+          <div class="progress-track"><div class="progress-fill teal-fill" style="width: 100%;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dock">
+      <div class="dock-icon">◈</div>
+      <div class="dock-icon active-app">&gt;_</div>
+      <div class="dock-icon">⚡</div>
+      <div class="dock-icon">🌐</div>
+    </div>
+
+    <div id="ai-window">
+      <div class="win-header">
+        <span>CHRONOS-NULL v0.9 — [SANDBOX TEMPORELLE]</span>
+        <div class="win-controls"><span>_</span><span>□</span><span>×</span></div>
+      </div>
+      <div class="win-body">
+        <div>
+          <span id="typed-command" class="prompt-line"></span><span class="cursor"></span>
+        </div>
+        <div id="terminal-logs" class="terminal-logs"></div>
+        <div id="hint-enter" class="hint-enter">[ Appuyez sur ENTRÉE ou patientez pour exécuter... ]</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 3 : HYPERESPACE -->
+  <section id="hyperspace-screen" class="screen">
+    <canvas id="warp-canvas" class="warp-canvas"></canvas>
+    <div id="year-counter" class="year-counter">2046</div>
+  </section>
+
+  <!-- GÉNÉRIQUE DE FIN : après la traversée du portail de sortie, retour 2026 → 2046 -->
+  <section id="credits-screen" class="screen">
+    <canvas id="credits-canvas" class="warp-canvas"></canvas>
+    <div id="credits-year" class="year-counter">2026</div>
+    <div id="crawl" class="crawl" aria-label="Générique de l'équipe">
+      <div id="crawl-text" class="crawl-text"></div>
+    </div>
+    <div class="crawl-skip">Entrée : passer le générique</div>
+  </section>
+
+    <!-- VISITE : interface des salles (mêmes fonctions que les salles d'origine) -->
+  <div id="museum-hud" aria-live="polite">
+    <header class="hud-top">
+      <div class="hud-left">
+        <button id="menu-open" class="menu-hint" type="button" aria-controls="esc-menu" aria-expanded="false"><span class="menu-key">[Échap]</span> Menu</button>
+        <div class="room-label">
+          <div id="room-title" class="room-title"></div>
+          <div id="room-sub" class="room-sub"></div>
+        </div>
+      </div>
+      <div id="count" class="count"></div>
+    </header>
+    <section id="cap" class="cap">
+      <h2 id="ct"></h2>
+      <div id="cm" class="cm"></div>
+      <p id="cs"></p>
+      <div id="cc" class="cc"></div>
+      <div class="bar-track"><div id="bar"></div></div>
+      <div id="hint" class="hint">Restez devant l'œuvre : l'hologramme sort du cadre.</div>
+    </section>
+    <nav class="nav-bar" aria-label="Navigation entre les œuvres">
+      <button id="prev" type="button" aria-keyshortcuts="ArrowLeft">◂ Œuvre précédente</button>
+      <button id="next" type="button" aria-keyshortcuts="Space ArrowRight">Œuvre suivante ▸</button>
+    </nav>
+    <div id="crosshair" aria-hidden="true"></div>
+    <div id="prompt" class="prompt"></div>
+    <div id="free-help" class="free-help">Cliquez dans la scène pour piloter la vue · <kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> pour marcher · <kbd>E</kbd> pour interagir</div>
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <div id="esc-menu" class="esc-menu" hidden>
+    <div class="esc-overlay" data-close></div>
+    <aside class="esc-panel" role="dialog" aria-modal="true" aria-labelledby="esc-title">
+      <header class="esc-head">
+        <h2 id="esc-title">Menu</h2>
+        <button class="esc-close" type="button" data-close aria-label="Fermer le menu">✕</button>
+      </header>
+      <section class="esc-section">
+        <h3>Mode de visite</h3>
+        <button id="mode-toggle" class="esc-mode" type="button">⇄ Visite libre (ZQSD)</button>
+        <p id="esc-mode-help" class="esc-help"></p>
+      </section>
+      <section class="esc-section esc-section-tree">
+        <h3>Salles &amp; innovations</h3>
+        <nav id="esc-tree" class="esc-tree" aria-label="Téléportation"></nav>
+      </section>
+      <footer class="esc-foot"><kbd>Échap</kbd> fermer · un clic téléporte</footer>
+    </aside>
+  </div>
+
+  </div>
+
+</body>
+</html>
