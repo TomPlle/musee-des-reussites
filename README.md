@@ -2,7 +2,7 @@
 
 Projet réalisé pendant la **Nuit de l'Info 2026** par l'**équipe n° 4**.
 
-- **Établissement** : IUT Gustave Eiffel, Champs-sur-Marne (antenne de Meaux).
+- **Établissement** : IUT de Marne-la-Vallée, site de Meaux.
 - **MMI 2** : Tom Pelloile, Jérémy Joffin, Sarah Thierry, Maé Nony, Mathias Bara.
 - **MMI 1** : Hugo Poupart-Millet, Jade Da Costa Moura.
 
@@ -285,6 +285,6 @@ npm run assets     # textures et ciel Poly Haven
 
 ## 7. Crédits
 
-- Conception et réalisation : l'équipe de l'IUT Gustave Eiffel citée en tête de ce document.
+- Conception et réalisation : l'équipe de l'IUT de Marne-la-Vallée (site de Meaux) citée en tête de ce document.
 - Textures et ciel nocturne : Poly Haven, licence CC0 (détail dans `public/textures/CREDITS.md`).
 - Modèles des inventions : créés pour le projet avec Blender.
