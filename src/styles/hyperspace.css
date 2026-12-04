@@ -104,6 +104,13 @@
   color: #fff3c4;
 }
 
+.crawl-legal {
+  font-size: 1.45rem;
+  font-weight: 500;
+  text-align: justify;
+  color: #ffe7a3;
+}
+
 .crawl.static {
   -webkit-mask-image: none;
   mask-image: none;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CREDITS, crawlBlocks, crawlY, CRAWL_DURATION, CRAWL_DURATION_REDUCED } from '../src/core/credits';
+import { CREDITS, crawlBlocks, LEGAL_NOTICE, crawlY, CRAWL_DURATION, CRAWL_DURATION_REDUCED } from '../src/core/credits';
 
 describe('générique de l’équipe', () => {
   it('cite l’établissement et tous les participants, MMI 2 puis MMI 1', () => {
@@ -12,6 +12,19 @@ describe('générique de l’équipe', () => {
     expect(names).toEqual([...CREDITS.mmi2, ...CREDITS.mmi1]);
     expect(names).toHaveLength(7);
     expect(text.indexOf('MMI 2')).toBeLessThan(text.indexOf('MMI 1'));
+  });
+
+  it('se termine par les mentions légales', () => {
+    const blocks = crawlBlocks();
+    const start = blocks.findIndex((b) => b.text === 'Mentions légales');
+    expect(blocks.slice(start).some((b) => b.kind === 'name')).toBe(false);
+    expect(start).toBeGreaterThan(0);
+    expect(blocks.slice(start + 1).map((b) => b.text)).toEqual([...LEGAL_NOTICE]);
+    const legal = LEGAL_NOTICE.join(' ');
+    expect(legal).toContain('GitHub, Inc.');
+    expect(legal).toContain('cookie');
+    expect(legal).toContain('CC0');
+    expect(legal).toContain(`équipe n° ${CREDITS.team}`);
   });
 
   it('le texte entre par le bas et sort entièrement par le haut', () => {

@@ -110,10 +110,12 @@ function renderCrawl(): void {
 /** Inclinaison du plan du générique (degrés). */
 const CRAWL_TILT = 36;
 
-/** Fait défiler le générique en perspective (ou l'affiche fixe si les animations sont réduites). */
+/** Fait défiler le générique en perspective (ou le fait glisser à plat si les animations sont réduites). */
 function placeCrawl(text: HTMLElement, progress: number, reduced: boolean): void {
   if (reduced) {
-    text.style.transform = 'translate(-50%, 0)';
+    // Sans perspective : glissement vertical doux, juste ce qu'il faut pour tout lire.
+    const overflow = Math.max(0, text.offsetHeight - window.innerHeight * 0.7);
+    text.style.transform = `translate(-50%, ${-overflow * Math.min(Math.max(progress, 0), 1)}px)`;
     return;
   }
   // Plan incliné pivotant sur le bas de l'écran : le texte monte et s'éloigne vers le point de fuite.

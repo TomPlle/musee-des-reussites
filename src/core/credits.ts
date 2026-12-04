@@ -21,7 +21,16 @@ export const CREDITS: Credits = Object.freeze({
   mmi1: ['Hugo Poupart-Millet', 'Jade Da Costa Moura']
 });
 
-export type CrawlKind = 'kicker' | 'title' | 'heading' | 'paragraph' | 'name';
+/** Mentions légales, en fin de générique. */
+export const LEGAL_NOTICE: readonly string[] = Object.freeze([
+  "Éditeur : équipe n° " + TEAM_NUMBER + " de la Nuit de l'Info 2026, étudiants MMI de l'IUT Gustave Eiffel. Projet étudiant non commercial, réalisé dans le cadre du concours.",
+  'Hébergement : GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.',
+  "Données personnelles : le site ne collecte ni ne conserve aucune donnée et ne dépose aucun cookie. Les champs de connexion de l'introduction sont fictifs : rien n'y est enregistré. L'hébergeur peut tenir des journaux techniques (adresse IP) nécessaires au service.",
+  "Propriété intellectuelle : textes, code et modèles 3D sont l'œuvre de l'équipe. Textures et éclairage d'ambiance : Poly Haven, licence CC0.",
+  'Les marques et noms cités (Apple, iPhone, OpenAI, SpaceX, Toyota…) appartiennent à leurs propriétaires ; ils sont mentionnés à titre informatif, sans lien ni partenariat avec eux. Les inventions présentées de 2027 à 2046 sont imaginaires.'
+]);
+
+export type CrawlKind = 'kicker' | 'title' | 'heading' | 'paragraph' | 'name' | 'legal';
 
 export interface CrawlBlock {
   readonly kind: CrawlKind;
@@ -42,13 +51,15 @@ export function crawlBlocks(c: Credits = CREDITS): CrawlBlock[] {
     { kind: 'heading', text: 'MMI 2' },
     ...c.mmi2.map((text) => ({ kind: 'name' as const, text })),
     { kind: 'heading', text: 'MMI 1' },
-    ...c.mmi1.map((text) => ({ kind: 'name' as const, text }))
+    ...c.mmi1.map((text) => ({ kind: 'name' as const, text })),
+    { kind: 'heading', text: 'Mentions légales' },
+    ...LEGAL_NOTICE.map((text) => ({ kind: 'legal' as const, text }))
   ];
 }
 
 /** Durée du générique (s) ; version courte si l'utilisateur réduit les animations. */
-export const CRAWL_DURATION = 20;
-export const CRAWL_DURATION_REDUCED = 7;
+export const CRAWL_DURATION = 34;
+export const CRAWL_DURATION_REDUCED = 14;
 
 /**
  * Position verticale du texte (px, avant la mise en perspective) : il entre par le bas de l'écran
