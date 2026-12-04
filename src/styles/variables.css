@@ -1,0 +1,14 @@
+:root {
+  --bg-dark: #060b10;
+  --bg-grid: rgba(56, 232, 225, 0.06);
+  --teal: #38e8e1;
+  --teal-dim: rgba(56, 232, 225, 0.25);
+  --amber: #f5b041;
+  --amber-dim: rgba(245, 176, 65, 0.25);
+  --glass: rgba(13, 23, 33, 0.72);
+  --border-glass: rgba(56, 232, 225, 0.28);
+  --text-main: #e6f4f1;
+  --text-muted: #7f9ea3;
+  --font-ui: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', 'Consolas', monospace;
+}

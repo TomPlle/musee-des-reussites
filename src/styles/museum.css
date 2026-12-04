@@ -1,0 +1,575 @@
+/* Scène 3D du musée et interface de visite (style monospace des salles d'origine). */
+#scene {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+#scene canvas {
+  display: block;
+}
+
+body[data-state='MUSEUM'] #scene {
+  opacity: 1;
+}
+
+body[data-state='MUSEUM'] .scanlines {
+  opacity: 0.35;
+}
+
+#warp-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, #ffffff 0%, #bfe9ff 40%, #38bdf8 100%);
+}
+
+#museum-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  color: #d8e2ff;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+#museum-hud.visible {
+  opacity: 1;
+}
+
+.hud-top {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  right: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.9);
+}
+
+.hud-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.menu-hint {
+  margin-bottom: 12px;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+  color: #fff;
+  background: rgba(6, 12, 18, 0.82);
+  border: 1px solid var(--amber);
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 0 14px var(--amber-dim);
+  transition: background 0.2s;
+}
+
+.menu-hint:hover {
+  background: rgba(245, 176, 65, 0.18);
+}
+
+.menu-key {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.room-label {
+  padding: 8px 14px;
+  background: rgba(6, 12, 18, 0.62);
+  border-left: 3px solid var(--teal);
+  border-radius: 4px;
+  backdrop-filter: blur(4px);
+}
+
+.room-title {
+  font-size: 1.15rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.room-sub {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  color: #a9c3c7;
+}
+
+.count {
+  padding: 8px 14px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  background: rgba(6, 12, 18, 0.62);
+  border-radius: 4px;
+  letter-spacing: 3px;
+  color: var(--amber);
+}
+
+.cap {
+  position: absolute;
+  left: 24px;
+  bottom: 28px;
+  width: min(760px, calc(100vw - 620px));
+  min-width: min(420px, calc(100vw - 48px));
+  padding: 16px 20px 14px;
+  background: rgba(6, 11, 16, 0.72);
+  border: 1px solid var(--border-glass);
+  border-radius: 6px;
+  backdrop-filter: blur(6px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.cap.hidden {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.cap h2 {
+  font-family: var(--font-ui);
+  font-size: 1.571rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.cm {
+  margin-top: 4px;
+  font-size: 0.91rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.cap p {
+  margin-top: 8px;
+  font-family: var(--font-ui);
+  font-size: 1.115rem;
+  line-height: 1.55;
+  color: var(--text-main);
+}
+
+.cc {
+  margin-top: 8px;
+  font-size: 0.91rem;
+  color: var(--text-muted);
+}
+
+.bar-track {
+  margin-top: 10px;
+  height: 2px;
+  background: rgba(56, 232, 225, 0.15);
+}
+
+.bar-track.hidden,
+.bar-track.hidden + .hint {
+  display: none;
+}
+
+#bar {
+  width: 0;
+  height: 100%;
+  background: var(--teal);
+  box-shadow: 0 0 8px var(--teal);
+}
+
+.hint {
+  margin-top: 6px;
+  font-size: 0.827rem;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.nav-bar {
+  position: absolute;
+  right: 24px;
+  bottom: 30px;
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+
+#museum-hud.visible .nav-bar button,
+#museum-hud.visible .menu-hint {
+  pointer-events: auto;
+}
+
+.nav-bar button {
+  max-width: 260px;
+  padding: 14px 20px;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  line-height: 1.4;
+  letter-spacing: 1px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.3s, transform 0.2s, background 0.2s;
+}
+
+#next {
+  color: var(--bg-dark);
+  background: var(--teal);
+  border: none;
+  font-weight: 600;
+  box-shadow: 0 0 18px rgba(56, 232, 225, 0.45);
+}
+
+#prev {
+  color: var(--teal);
+  background: rgba(6, 12, 18, 0.82);
+  border: 1px solid var(--teal);
+}
+
+.nav-bar button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.nav-bar button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.nav-bar button:focus-visible,
+.menu-hint:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .cap {
+    width: calc(100vw - 24px);
+    bottom: 96px;
+  }
+
+  .nav-bar {
+    left: 12px;
+    right: 12px;
+    bottom: 18px;
+  }
+
+  .nav-bar button {
+    flex: 1;
+    max-width: none;
+    font-size: 1rem;
+  }
+}
+
+body.loading #btn-skip {
+  display: none;
+}
+
+/* ---------- Modes de visite ---------- */
+#crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: rgba(230, 244, 241, 0.85);
+  box-shadow: 0 0 6px rgba(56, 232, 225, 0.9);
+  display: none;
+}
+
+.prompt {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  transform: translateX(-50%);
+  padding: 16px 30px;
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #fff;
+  background: rgba(6, 12, 18, 0.85);
+  border: 2px solid var(--teal);
+  border-radius: 10px;
+  box-shadow: 0 0 28px var(--teal-dim);
+  text-shadow: 0 0 10px rgba(56, 232, 225, 0.6);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.prompt.visible {
+  opacity: 1;
+}
+
+.free-help {
+  position: absolute;
+  right: 24px;
+  bottom: 30px;
+  max-width: min(440px, calc(100vw - 48px));
+  padding: 12px 16px;
+  font-size: 1rem;
+  line-height: 1.9;
+  color: #c9dde0;
+  background: rgba(6, 12, 18, 0.78);
+  border: 1px solid var(--border-glass);
+  border-radius: 6px;
+  display: none;
+}
+
+.free-help kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  margin: 0 2px;
+  padding: 1px 5px;
+  border: 1px solid var(--border-glass);
+  border-radius: 4px;
+  color: var(--teal);
+  font-family: var(--font-mono);
+}
+
+.toast {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  font-size: 1.035rem;
+  color: #f3e7d3;
+  background: rgba(6, 12, 18, 0.7);
+  border: 1px solid rgba(243, 231, 211, 0.35);
+  border-radius: 8px;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.toast.visible {
+  opacity: 1;
+}
+
+#museum-hud[data-mode='free'] #crosshair,
+#museum-hud[data-mode='free'] .free-help {
+  display: block;
+}
+
+#museum-hud[data-mode='free'] .nav-bar,
+#museum-hud[data-mode='free'] .bar-track,
+#museum-hud[data-mode='free'] .hint {
+  display: none;
+}
+
+#museum-hud[data-locked='true'] .free-help {
+  opacity: 0.45;
+}
+
+#museum-hud[data-paused='true'] .nav-bar,
+#museum-hud[data-paused='true'] .prompt,
+#museum-hud[data-paused='true'] #crosshair {
+  visibility: hidden;
+}
+
+/* ---------- Menu Échap ---------- */
+.esc-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  font-family: var(--font-mono);
+  color: var(--text-main);
+}
+
+.esc-menu[hidden] {
+  display: none;
+}
+
+.esc-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 4, 8, 0.66);
+  animation: esc-fade 0.18s ease-out;
+}
+
+.esc-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(420px, 92vw);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px 22px 18px;
+  background: rgba(7, 13, 20, 0.97);
+  border-right: 1px solid var(--border-glass);
+  box-shadow: 12px 0 40px rgba(0, 0, 0, 0.6);
+  line-height: 1.5;
+  animation: esc-slide 0.2s ease-out;
+}
+
+.esc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.esc-head h2 {
+  font-size: 1.6rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.esc-close {
+  width: 2.4rem;
+  height: 2.4rem;
+  font-size: 1.2rem;
+  color: var(--text-main);
+  background: transparent;
+  border: 1px solid var(--border-glass);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.esc-section h3 {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.esc-mode {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--bg-dark);
+  background: var(--teal);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.esc-help {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.esc-section-tree {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.esc-tree {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.esc-room + .esc-room {
+  margin-top: 14px;
+}
+
+.esc-room ul {
+  list-style: none;
+  margin: 2px 0 0 10px;
+  padding: 0;
+}
+
+.esc-room li {
+  border-left: 2px solid rgba(56, 232, 225, 0.35);
+}
+
+.esc-room-title,
+.esc-entry {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.esc-room-title {
+  padding: 6px 8px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.esc-entry {
+  padding: 5px 10px 5px 14px;
+  font-family: var(--font-ui);
+  font-size: 1.08rem;
+}
+
+.esc-room-title:hover,
+.esc-entry:hover,
+.esc-room-title:focus-visible,
+.esc-entry:focus-visible,
+.esc-close:hover {
+  background: rgba(56, 232, 225, 0.14);
+  outline: none;
+}
+
+.esc-here > .esc-room-title::after {
+  content: '  ◂ vous êtes ici';
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--amber);
+}
+
+.esc-entry.esc-current {
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.esc-foot {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.esc-foot kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--border-glass);
+  border-radius: 4px;
+  color: var(--amber);
+}
+
+@keyframes esc-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes esc-slide {
+  from {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esc-overlay,
+  .esc-panel {
+    animation: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  #museum-hud[data-mode='free'] .free-help {
+    display: none;
+  }
+}
+
+/* Menu Échap disponible seulement une fois arrivé devant la première œuvre (l'iPhone). */
+#museum-hud:not([data-unlocked='true']) .menu-hint {
+  display: none;
+}

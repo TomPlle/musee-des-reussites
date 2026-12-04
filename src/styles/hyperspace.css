@@ -1,0 +1,126 @@
+#hyperspace-screen,
+#credits-screen {
+  background: #000;
+  z-index: 40;
+}
+
+.warp-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.year-counter {
+  position: relative;
+  z-index: 45;
+  font-family: var(--font-mono);
+  font-size: clamp(3.6rem, 9vw, 7.5rem);
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 25px var(--teal), -4px 0 #ff2a6d, 4px 0 #05d9e8;
+  letter-spacing: 6px;
+}
+
+#flash-overlay {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 80;
+  transition: opacity 0.8s ease-out;
+}
+
+/* Compteur d'années en haut pendant le générique de fin */
+#credits-screen .year-counter {
+  position: absolute;
+  top: 3vh;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(2.6rem, 6vw, 5rem);
+}
+
+/* ---------- Générique défilant en perspective ---------- */
+.crawl {
+  position: absolute;
+  inset: 0;
+  z-index: 44;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 520px;
+  perspective-origin: 50% 0%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 12%, #000 45%);
+  mask-image: linear-gradient(to bottom, transparent 12%, #000 45%);
+}
+
+.crawl-text {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(50rem, 82vw);
+  transform-origin: 50% 0;
+  color: #ffd54a;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  text-shadow: 0 0 18px rgba(255, 196, 0, 0.35);
+}
+
+.crawl-text p,
+.crawl-text h2 {
+  margin: 0 0 0.9em;
+}
+
+.crawl-kicker {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  letter-spacing: 0.12em;
+  color: #7ff3ef;
+}
+
+.crawl-title {
+  font-size: 3.4rem;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+}
+
+.crawl-paragraph {
+  font-size: 1.9rem;
+  text-align: justify;
+}
+
+.crawl-heading {
+  margin-top: 1.4em !important;
+  font-size: 2.3rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.crawl-name {
+  font-size: 2.1rem;
+  font-weight: 500;
+  color: #fff3c4;
+}
+
+.crawl.static {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.crawl.static .crawl-text {
+  top: 18vh;
+  font-size: 0.6em;
+}
+
+.crawl-skip {
+  position: absolute;
+  bottom: 3vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 46;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: rgba(230, 244, 241, 0.6);
+}

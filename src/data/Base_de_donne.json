@@ -1,0 +1,677 @@
+{
+  "museum": {
+    "title": "Les œuvres du musée des réussites de l'Humanité (2006 – 2046)",
+    "partner": "Toyota",
+    "totalRooms": 5
+  },
+  "companies": [
+    {
+      "id": "comp_apple",
+      "name": "Apple Inc.",
+      "country": "États-Unis",
+      "sector": "Électronique grand public & Informatique",
+      "foundedYear": 1976,
+      "logoUrl": "/assets/logos/apple.svg"
+    },
+    {
+      "id": "comp_bitcoin",
+      "name": "Réseau Bitcoin (Open Source)",
+      "country": "Décentralisé",
+      "sector": "Cryptographie & Finance décentralisée",
+      "foundedYear": 2009,
+      "logoUrl": "/assets/logos/bitcoin.svg"
+    },
+    {
+      "id": "comp_uc_berkeley",
+      "name": "UC Berkeley / Université d'Umeå",
+      "country": "États-Unis / Suède",
+      "sector": "Biotechnologie & Génétique",
+      "foundedYear": 1868,
+      "logoUrl": "/assets/logos/berkeley.svg"
+    },
+    {
+      "id": "comp_spacex",
+      "name": "SpaceX",
+      "country": "États-Unis",
+      "sector": "Aérospatiale & Lanceurs réutilisables",
+      "foundedYear": 2002,
+      "logoUrl": "/assets/logos/spacex.svg"
+    },
+    {
+      "id": "comp_eht",
+      "name": "Event Horizon Telescope Collaboration",
+      "country": "International",
+      "sector": "Astrophysique & Radioastronomie",
+      "foundedYear": 2009,
+      "logoUrl": "/assets/logos/eht.svg"
+    },
+    {
+      "id": "comp_moderna_biontech",
+      "name": "BioNTech / Moderna / UPenn",
+      "country": "Allemagne / États-Unis",
+      "sector": "Biotechnologie & Immunologie",
+      "foundedYear": 2008,
+      "logoUrl": "/assets/logos/mrna.svg"
+    },
+    {
+      "id": "comp_openai",
+      "name": "OpenAI",
+      "country": "États-Unis",
+      "sector": "Intelligence Artificielle Générative",
+      "foundedYear": 2015,
+      "logoUrl": "/assets/logos/openai.svg"
+    },
+    {
+      "id": "comp_nif",
+      "name": "National Ignition Facility (LLNL)",
+      "country": "États-Unis",
+      "sector": "Physique des plasmas & Énergie de fusion",
+      "foundedYear": 1997,
+      "logoUrl": "/assets/logos/llnl.svg"
+    },
+    {
+      "id": "comp_bioprint_2028",
+      "name": "OrganoGenesis BioFab",
+      "country": "France / Japon",
+      "sector": "Bio-ingénierie & Médecine régénérative",
+      "foundedYear": 2024,
+      "logoUrl": "/assets/logos/organogenesis.svg"
+    },
+    {
+      "id": "comp_gridstore_2030",
+      "name": "HeliosGravity Storage",
+      "country": "Suisse / Japon",
+      "sector": "Stockage énergétique massif & Réseaux",
+      "foundedYear": 2025,
+      "logoUrl": "/assets/logos/heliosgravity.svg"
+    },
+    {
+      "id": "comp_lepine_2031",
+      "name": "Atelier Solaire AquaPure (Concours Lépine)",
+      "country": "France",
+      "sector": "Low-Tech & Traitement de l'eau",
+      "foundedYear": 2031,
+      "logoUrl": "/assets/logos/lepine.svg"
+    },
+    {
+      "id": "comp_quantum_2032",
+      "name": "Q-Faultless Systems",
+      "country": "Canada / Japon",
+      "sector": "Informatique quantique & Simulation moléculaire",
+      "foundedYear": 2026,
+      "logoUrl": "/assets/logos/qfaultless.svg"
+    },
+    {
+      "id": "comp_heliosgrid_2038",
+      "name": "ITER-Commercial / Tokamak Grid",
+      "country": "France / International",
+      "sector": "Énergie de fusion commerciale",
+      "foundedYear": 2033,
+      "logoUrl": "/assets/logos/tokamak_grid.svg"
+    },
+    {
+      "id": "comp_hemasynth_2040",
+      "name": "HemaSynth Labs",
+      "country": "Japon / Royaume-Uni",
+      "sector": "Hématologie synthétique",
+      "foundedYear": 2035,
+      "logoUrl": "/assets/logos/hemasynth.svg"
+    },
+    {
+      "id": "comp_geoengine_2042",
+      "name": "AtmosRestore Alliance",
+      "country": "Islande / International",
+      "sector": "Capture carbone & Ingénierie climatique",
+      "foundedYear": 2034,
+      "logoUrl": "/assets/logos/atmosrestore.svg"
+    },
+    {
+      "id": "comp_neurotrace_2045",
+      "name": "NeuroTrace Medical",
+      "country": "Suisse / États-Unis",
+      "sector": "Neurotechnologie & Prothèses cognitives",
+      "foundedYear": 2036,
+      "logoUrl": "/assets/logos/neurotrace.svg"
+    },
+    {
+      "id": "comp_toyota",
+      "name": "Toyota Motor Corporation",
+      "country": "Japon",
+      "sector": "Mobilité, Robotique, Hydrogène & Production Lean",
+      "foundedYear": 1937,
+      "logoUrl": "/assets/logos/toyota.svg"
+    },
+    {
+      "id": "comp_woven",
+      "name": "Woven by Toyota",
+      "country": "Japon",
+      "sector": "IA, Villes Intelligentes & Mobilité Autonome",
+      "foundedYear": 2021,
+      "logoUrl": "/assets/logos/woven.svg"
+    }
+  ],
+  "inventors": [
+    {
+      "id": "inv_jobs",
+      "fullName": "Steve Jobs & Équipe iPhone",
+      "role": "Co-fondateur & Équipe d'ingénierie",
+      "nationality": "Américain",
+      "companyId": "comp_apple",
+      "bio": "Créateurs du premier smartphone entièrement tactile réunissant téléphone, baladeur, appareil photo et Internet."
+    },
+    {
+      "id": "inv_nakamoto",
+      "fullName": "Satoshi Nakamoto",
+      "role": "Créateur du protocole Bitcoin",
+      "nationality": "Inconnue (Pseudonyme)",
+      "companyId": "comp_bitcoin",
+      "bio": "Inventeur de la première monnaie numérique décentralisée portée par la blockchain."
+    },
+    {
+      "id": "inv_doudna_charpentier",
+      "fullName": "Jennifer Doudna & Emmanuelle Charpentier",
+      "role": "Biochimistes & Généticiennes",
+      "nationality": "Américaine / Française",
+      "companyId": "comp_uc_berkeley",
+      "bio": "Conceptrices des ciseaux moléculaires CRISPR-Cas9 capables de couper et réécrire l'ADN."
+    },
+    {
+      "id": "inv_musk_mueller",
+      "fullName": "Tom Mueller & Équipe SpaceX",
+      "role": "Ingénieur en chef propulsion & Équipe",
+      "nationality": "Américain",
+      "companyId": "comp_spacex",
+      "bio": "Pionniers du retour et de l'atterrissage vertical des premiers étages de fusées orbitales."
+    },
+    {
+      "id": "inv_eht_team",
+      "fullName": "Katie Bouman, Sheperd Doeleman & Collaboration EHT",
+      "role": "Astrophysiciens & Informaticiens",
+      "nationality": "International",
+      "companyId": "comp_eht",
+      "bio": "Synchronisation de huit radiotélescopes terrestres pour photographier l'ombre du trou noir M87."
+    },
+    {
+      "id": "inv_kariko_weissman",
+      "fullName": "Katalin Karikó, Drew Weissman & Uğur Şahin",
+      "role": "Chercheurs en biologie moléculaire",
+      "nationality": "Hongroise / Américain / Allemand",
+      "companyId": "comp_moderna_biontech",
+      "bio": "Pionniers de la technologie des vaccins à ARN messager."
+    },
+    {
+      "id": "inv_openai_team",
+      "fullName": "Équipe OpenAI",
+      "role": "Chercheurs & Ingénieurs IA",
+      "nationality": "International",
+      "companyId": "comp_openai",
+      "bio": "Créateurs de ChatGPT, démocratisant l'intelligence artificielle générative conversationnelle."
+    },
+    {
+      "id": "inv_nif_team",
+      "fullName": "Annie Kritcher, Omar Hurricane & Équipe NIF",
+      "role": "Physiciens nucléaires",
+      "nationality": "Américain",
+      "companyId": "comp_nif",
+      "bio": "Réalisation de la première réaction de fusion nucléaire par ignition avec gain d'énergie net."
+    },
+    {
+      "id": "inv_sato_dupont",
+      "fullName": "Dr. Kenji Sato & Dr. Claire Dupont",
+      "role": "Directeurs de recherche en bio-impression",
+      "nationality": "Japonais / Française",
+      "companyId": "comp_bioprint_2028",
+      "bio": "Inventeurs des bio-imprimantes cellulaires produisant des organes fonctionnels sans donneur."
+    },
+    {
+      "id": "inv_meier",
+      "fullName": "Lukas Meier & Équipe HeliosGravity",
+      "role": "Ingénieurs en systèmes énergétiques",
+      "nationality": "Suisse",
+      "companyId": "comp_gridstore_2030",
+      "bio": "Concepteurs des réseaux hybrides de batteries et réservoirs gravitaires rendant les renouvelables pilotables."
+    },
+    {
+      "id": "inv_moreau",
+      "fullName": "Henri Moreau",
+      "role": "Inventeur indépendant (Lauréat Concours Lépine)",
+      "nationality": "Français",
+      "companyId": "comp_lepine_2031",
+      "bio": "Créateur du dessalinisateur solaire à miroirs produisant de l'eau potable pour moins d'un euro le mètre cube."
+    },
+    {
+      "id": "inv_chen_takahashi",
+      "fullName": "Dr. Mei Chen & Prof. Haruto Takahashi",
+      "role": "Architectes quantiques",
+      "nationality": "Canadienne / Japonais",
+      "companyId": "comp_quantum_2032",
+      "bio": "Concepteurs de la correction d'erreurs continue sur milliers de qubits logiques."
+    },
+    {
+      "id": "inv_laurent_kim",
+      "fullName": "Elena Laurent & Dr. Min-Jun Kim",
+      "role": "Ingénieurs en génie de la fusion",
+      "nationality": "Française / Sud-Coréen",
+      "companyId": "comp_heliosgrid_2038",
+      "bio": "Responsables du raccordement au réseau électrique du premier réacteur à fusion commercial."
+    },
+    {
+      "id": "inv_nakamura",
+      "fullName": "Prof. Aiko Nakamura",
+      "role": "Hématologue & Biologiste cellulaire",
+      "nationality": "Japonaise",
+      "companyId": "comp_hemasynth_2040",
+      "bio": "Créatrice de globules rouges cultivés en laboratoire compatibles avec tous les groupes sanguins."
+    },
+    {
+      "id": "inv_lindqvist",
+      "fullName": "Dr. Astrid Lindqvist & Équipe AtmosRestore",
+      "role": "Climatologues & Ingénieurs géochimistes",
+      "nationality": "Islandaise",
+      "companyId": "comp_geoengine_2042",
+      "bio": "Concepteurs de la minéralisation accélérée du CO2 atmosphérique à l'échelle industrielle."
+    },
+    {
+      "id": "inv_rossi",
+      "fullName": "Dr. Matteo Rossi",
+      "role": "Neurochirurgien & Ingénieur neuronal",
+      "nationality": "Suisse",
+      "companyId": "comp_neurotrace_2045",
+      "bio": "Inventeur de l'implant de réactivation des circuits de la mémoire épisodique."
+    },
+    {
+      "id": "inv_tanaka_toyota",
+      "fullName": "Yoshikazu Tanaka & Équipe Hydrogène Toyota",
+      "role": "Ingénieur en chef Mirai",
+      "nationality": "Japonais",
+      "companyId": "comp_toyota",
+      "bio": "Architectes de la première berline à pile à combustible hydrogène produite en série."
+    },
+    {
+      "id": "inv_kuffner_woven",
+      "fullName": "James Kuffner & Équipe Woven by Toyota",
+      "role": "CEO & Architectes mobilité urbaine",
+      "nationality": "Américain / Japonais",
+      "companyId": "comp_woven",
+      "bio": "Concepteurs de Woven City et de la plateforme autonome modulaire e-Palette."
+    },
+    {
+      "id": "inv_kaizen_solid_team",
+      "fullName": "Équipe R&D Batteries Solides & Robotique Toyota",
+      "role": "Ingénieurs matériaux & robotique d'assistance",
+      "nationality": "Japonais",
+      "companyId": "comp_toyota",
+      "bio": "Concepteurs des batteries à électrolyte solide haute densité et des exosquelettes de rééducation Welwalk."
+    },
+    {
+      "id": "inv_tps_circular_team",
+      "fullName": "Équipe Kaizen & Ingénierie Circulaire Toyota",
+      "role": "Architectes industriels TPS",
+      "nationality": "Japonais / Français",
+      "companyId": "comp_toyota",
+      "bio": "Concepteurs de l'usine circulaire intégrale où chaque déchet est traité comme un défaut de conception."
+    }
+  ],
+  "rooms": [
+    {
+      "roomId": "salle_1",
+      "roomNumber": 1,
+      "name": "Salle 1 : 2006 – 2016",
+      "period": { "startYear": 2006, "endYear": 2016 },
+      "theme": {
+        "architectureStyle": "Bois de hinoki & béton architectural",
+        "hologramColor": "#E60012"
+      },
+      "inventions": [
+        {
+          "id": "inv_2007_iphone",
+          "date": "2007-01-09",
+          "year": 2007,
+          "title": "L'iPhone",
+          "category": "Social",
+          "summary": "Un téléphone entièrement tactile qui réunit téléphone, baladeur, appareil photo et Internet dans une poche. En quelques années, la planète bascule sur mobile et les applications deviennent un métier.",
+          "inventorIds": ["inv_jobs"],
+          "companyId": "comp_apple",
+          "hologramDisplay": {
+            "wallCanvasId": "tableau_s1_01",
+            "model3DUrl": "/models/2006_2016/iphone_2007.glb",
+            "projectionBeamColor": "#FFFFFF"
+          }
+        },
+        {
+          "id": "inv_2009_bitcoin",
+          "date": "2009-01-03",
+          "year": 2009,
+          "title": "Bitcoin",
+          "category": "Social",
+          "summary": "La première monnaie numérique entièrement décentralisée, sans banque ni État, portée par un registre public infalsifiable : la blockchain. Elle ouvre la voie à la finance décentralisée et à la confiance sans intermédiaire.",
+          "inventorIds": ["inv_nakamoto"],
+          "companyId": "comp_bitcoin",
+          "hologramDisplay": {
+            "wallCanvasId": "tableau_s1_02",
+            "model3DUrl": "/models/2006_2016/bitcoin_blockchain.glb",
+            "projectionBeamColor": "#00E5FF"
+          }
+        },
+        {
+          "id": "inv_2012_crispr",
+          "date": "2012-06-28",
+          "year": 2012,
+          "title": "CRISPR-Cas9",
+          "category": "Science",
+          "summary": "Des « ciseaux moléculaires » capables de couper et de réécrire l'ADN avec une précision inédite, pour le prix d'un kit de laboratoire. La médecine, l'agriculture et la recherche sur le vivant en sont bouleversées.",
+          "inventorIds": ["inv_doudna_charpentier"],
+          "companyId": "comp_uc_berkeley",
+          "hologramDisplay": {
+            "wallCanvasId": "tableau_s1_03",
+            "model3DUrl": "/models/2006_2016/crispr_cas9.glb",
+            "projectionBeamColor": "#E60012"
+          }
+        },
+        {
+          "id": "inv_2015_fusees_reutilisables",
+          "date": "2015-12-21",
+          "year": 2015,
+          "title": "Les fusées réutilisables",
+          "category": "Science",
+          "summary": "Le 21 décembre 2015, le premier étage d'une fusée orbitale revient se poser debout sur le sol. Réutiliser un lanceur fait chuter le prix de l'accès à l'espace et ouvre l'ère des constellations de satellites.",
+          "inventorIds": ["inv_musk_mueller"],
+          "companyId": "comp_spacex",
+          "hologramDisplay": {
+            "wallCanvasId": "tableau_s1_04",
+            "model3DUrl": "/models/2006_2016/reusable_rocket.glb",
+            "projectionBeamColor": "#FFFFFF"
+          }
+        }
+      ]
+    },
+    {
+      "roomId": "salle_2",
+      "roomNumber": 2,
+      "name": "Salle 2 : 2017 – 2026",
+      "period": { "startYear": 2017, "endYear": 2026 },
+      "theme": {
+        "architectureStyle": "Aluminium brossé & fibre de carbone",
+        "hologramColor": "#00E5FF"
+      },
+      "inventions": [
+        {
+          "id": "inv_2019_trou_noir",
+          "date": "2019-04-10",
+          "year": 2019,
+          "title": "La première image d'un trou noir",
+          "category": "Science",
+          "summary": "Huit radiotélescopes répartis sur la Terre, synchronisés en un seul instrument de la taille de la planète, photographient l'ombre du trou noir de M87. Pour la première fois, l'invisible a une image.",
+          "inventorIds": ["inv_eht_team"],
+          "companyId": "comp_eht",
+          "hologramDisplay": {
+            "wallCanvasId": "tableau_s2_01",
+            "model3DUrl": "/models/2017_2026/black_hole_m87.glb",
+            "projectionBeamColor": "#E60012"
+          }
+        },
+        {
+          "id": "inv_2020_vaccins_arnm",
+          "date": "2020-11-09",
+          "year": 2020,
+          "title": "Les vaccins à ARN messager",
+          "category": "Science",
+          "summary": "Une molécule d'ARN messager apprend aux cellules à fabriquer elles-mêmes la protéine du virus. Conçu en quelques jours, le vaccin est produit en un an pour des milliards de bras, et ouvre une plateforme contre le cancer et les maladies rares.",
+          "inventorIds": ["inv_kariko_weissman"],
+          "companyId": "comp_moderna_biontech",
+          "hologramDisplay": {
+            "wallCanvasId": "tableau_s2_02",
+            "model3DUrl": "/models/2017_2026/mrna_vaccine.glb",
+            "projectionBeamColor": "#00E5FF"
+          }
+        },
+        {
+          "id": "inv_2022_chatgpt",
+          "date": "2022-11-30",
+          "year": 2022,
+          "title": "ChatGPT (OpenAI)",
+          "category": "Social",
+          "summary": "Le laboratoire OpenAI met l'IA générative entre toutes les mains : un champ de texte suffit pour écrire, coder, traduire, résumer. En deux mois, cent millions de personnes l'utilisent — l'application grand public à la croissance la plus rapide de l'histoire.",
+          "inventorIds": ["inv_openai_team"],
+          "companyId": "comp_openai",
+          "hologramDisplay": {
+            "wallCanvasId": "tableau_s2_03",
+            "model3DUrl": "/models/2017_2026/chatgpt_ai.glb",
+            "projectionBeamColor": "#FFFFFF"
+          }
+        },
+        {
+          "id": "inv_2022_fusion_ignition",
+          "date": "2022-12-05",
+          "year": 2022,
+          "title": "La fusion nucléaire par ignition",
+          "category": "Climat",
+          "summary": "Pour la première fois, une réaction de fusion libère plus d'énergie qu'elle n'en reçoit au laser du National Ignition Facility. L'énergie sans carbone ni déchet de longue durée cesse d'être une promesse : elle devient un calendrier.",
+          "inventorIds": ["inv_nif_team"],
+          "companyId": "comp_nif",
+          "hologramDisplay": {
+            "wallCanvasId": "tableau_s2_04",
+            "model3DUrl": "/models/2017_2026/fusion_ignition.glb",
+            "projectionBeamColor": "#00E5FF"
+          }
+        }
+      ]
+    },
+    {
+      "roomId": "salle_3",
+      "roomNumber": 3,
+      "name": "Salle 3 : 2027 – 2036",
+      "period": { "startYear": 2027, "endYear": 2036 },
+      "theme": {
+        "architectureStyle": "Verre dépoli & métal blanc satiné",
+        "hologramColor": "#FFFFFF"
+      },
+      "inventions": [
+        {
+          "id": "inv_2028_organes_bioimprimes",
+          "date": "2028-05-14",
+          "year": 2028,
+          "title": "Les organes bio-imprimés",
+          "category": "Science",
+          "summary": "Une imprimante dépose les cellules du patient couche par couche et fabrique un rein, un foie, un morceau de peau. Les premières greffes sans donneur, avec un traitement anti-rejet réduit, font reculer les listes d'attente.",
+          "inventorIds": ["inv_sato_dupont"],
+          "companyId": "comp_bioprint_2028",
+          "hologramDisplay": {
+            "wallCanvasId": "tableau_s3_01",
+            "model3DUrl": "/models/2027_2036/bioprinted_organ.glb",
+            "projectionBeamColor": "#FFFFFF"
+          }
+        },
+        {
+          "id": "inv_2030_stockage_electricite",
+          "date": "2030-09-22",
+          "year": 2030,
+          "title": "Le stockage massif de l'électricité",
+          "category": "Climat",
+          "summary": "Des batteries et des réservoirs gravitaires gardent l'énergie du soleil et du vent pour la nuit et pour l'hiver. Le renouvelable n'est plus intermittent : il devient pilotable.",
+          "inventorIds": ["inv_meier"],
+          "companyId": "comp_gridstore_2030",
+          "hologramDisplay": {
+            "wallCanvasId": "tableau_s3_02",
+            "model3DUrl": "/models/2027_2036/massive_grid_storage.glb",
+            "projectionBeamColor": "#00E5FF"
+          }
+        },
+        {
+          "id": "inv_2031_dessalinisateur_solaire",
+          "date": "2031-05-03",
+          "year": 2031,
+          "title": "Le dessalinisateur solaire à bas coût",
+          "category": "Concours Lépine",
+          "summary": "Un inventeur primé au Concours Lépine transforme l'eau de mer en eau potable avec des miroirs et une pompe, pour moins d'un euro le mètre cube. Installé par millions sur les côtes arides, il rend l'eau douce à des régions qui n'en avaient plus.",
+          "inventorIds": ["inv_moreau"],
+          "companyId": "comp_lepine_2031",
+          "hologramDisplay": {
+            "wallCanvasId": "tableau_s3_03",
+            "model3DUrl": "/models/2027_2036/solar_desalinator.glb",
+            "projectionBeamColor": "#E60012"
+          }
+        },
+        {
+          "id": "inv_2032_ordinateur_quantique",
+          "date": "2032-10-18",
+          "year": 2032,
+          "title": "L'ordinateur quantique tolérant aux fautes",
+          "category": "Science",
+          "summary": "Des milliers de qubits corrigés en continu forment enfin une machine fiable. La chimie et les matériaux se simulent au lieu de s'essayer : nouveaux médicaments, nouvelles batteries, nouveaux engrais.",
+          "inventorIds": ["inv_chen_takahashi"],
+          "companyId": "comp_quantum_2032",
+          "hologramDisplay": {
+            "wallCanvasId": "tableau_s3_04",
+            "model3DUrl": "/models/2027_2036/fault_tolerant_quantum.glb",
+            "projectionBeamColor": "#00E5FF"
+          }
+        }
+      ]
+    },
+    {
+      "roomId": "salle_4",
+      "roomNumber": 4,
+      "name": "Salle 4 : 2037 – 2046",
+      "period": { "startYear": 2037, "endYear": 2046 },
+      "theme": {
+        "architectureStyle": "Architecture blanche éthérée & verre translucide",
+        "hologramColor": "#38BDF8"
+      },
+      "inventions": [
+        {
+          "id": "inv_2038_fusion_reseau",
+          "date": "2038-03-19",
+          "year": 2038,
+          "title": "La fusion raccordée au réseau",
+          "category": "Climat",
+          "summary": "Le premier réacteur à fusion commercial injecte de l'électricité dans le réseau. Une énergie dense, sans CO2 et sans déchet de longue durée : l'électricité de base n'a plus besoin de combustible.",
+          "inventorIds": ["inv_laurent_kim"],
+          "companyId": "comp_heliosgrid_2038",
+          "hologramDisplay": {
+            "wallCanvasId": "tableau_s4_01",
+            "model3DUrl": "/models/2037_2046/grid_fusion_reactor.glb",
+            "projectionBeamColor": "#38BDF8"
+          }
+        },
+        {
+          "id": "inv_2040_sang_artificiel",
+          "date": "2040-06-14",
+          "year": 2040,
+          "title": "Le sang artificiel universel",
+          "category": "Science",
+          "summary": "Des globules rouges cultivés en laboratoire, compatibles avec tous les groupes sanguins. Les hôpitaux ne dépendent plus des dons ni des pénuries, et les urgences les plus isolées sont ravitaillées.",
+          "inventorIds": ["inv_nakamura"],
+          "companyId": "comp_hemasynth_2040",
+          "hologramDisplay": {
+            "wallCanvasId": "tableau_s4_02",
+            "model3DUrl": "/models/2037_2046/universal_artificial_blood.glb",
+            "projectionBeamColor": "#E60012"
+          }
+        },
+        {
+          "id": "inv_2042_mineralisation_carbone",
+          "date": "2042-11-08",
+          "year": 2042,
+          "title": "La minéralisation atmosphérique du carbone",
+          "category": "Climat",
+          "summary": "Des tours géothermiques captent le CO2 directement dans l'air et le transforment en roche basaltique souterraine en moins de deux ans, inversant durablement la courbe des concentrations atmosphériques.",
+          "inventorIds": ["inv_lindqvist"],
+          "companyId": "comp_geoengine_2042",
+          "hologramDisplay": {
+            "wallCanvasId": "tableau_s4_03",
+            "model3DUrl": "/models/2037_2046/carbon_mineralization.glb",
+            "projectionBeamColor": "#00E5FF"
+          }
+        },
+        {
+          "id": "inv_2045_memoire_restauree",
+          "date": "2045-09-21",
+          "year": 2045,
+          "title": "La mémoire restaurée",
+          "category": "Social",
+          "summary": "Un implant réactive les circuits de la mémoire épisodique chez les malades d'Alzheimer. Se souvenir redevient possible, et le droit à l'oubli s'écrit dans la loi.",
+          "inventorIds": ["inv_rossi"],
+          "companyId": "comp_neurotrace_2045",
+          "hologramDisplay": {
+            "wallCanvasId": "tableau_s4_04",
+            "model3DUrl": "/models/2037_2046/restored_memory_implant.glb",
+            "projectionBeamColor": "#FFFFFF"
+          }
+        }
+      ]
+    },
+    {
+      "roomId": "salle_toyota",
+      "roomNumber": 5,
+      "name": "Pavillon Spécial Toyota : L'Évolution Kaizen (2006 – 2046)",
+      "period": { "startYear": 2006, "endYear": 2046 },
+      "theme": {
+        "architectureStyle": "Pavillon signature Toyota : fibre de carbone, aluminium brossé & bois de hinoki",
+        "hologramColor": "#E60012"
+      },
+      "inventions": [
+        {
+          "id": "inv_toyota_2014_mirai",
+          "date": "2014-12-15",
+          "year": 2014,
+          "title": "Pile à combustible Hydrogène de série (Mirai)",
+          "category": "Climat & Mobilité",
+          "summary": "Première berline à hydrogène produite en série au monde, convertissant l'hydrogène et l'oxygène en électricité sans aucune émission autre que de l'eau pure.",
+          "inventorIds": ["inv_tanaka_toyota"],
+          "companyId": "comp_toyota",
+          "hologramDisplay": {
+            "wallCanvasId": "tableau_toyota_01",
+            "model3DUrl": "/models/toyota_special/toyota_mirai_2014.glb",
+            "projectionBeamColor": "#E60012"
+          }
+        },
+        {
+          "id": "inv_toyota_2021_woven_city",
+          "date": "2021-02-23",
+          "year": 2021,
+          "title": "Woven City & Navette autonome e-Palette",
+          "category": "Social & Ville Intelligente",
+          "summary": "Laboratoire urbain vivant au pied du mont Fuji intégrant mobilité autonome modulaire, logistique souterraine et réseau énergétique hydrogène.",
+          "inventorIds": ["inv_kuffner_woven"],
+          "companyId": "comp_woven",
+          "hologramDisplay": {
+            "wallCanvasId": "tableau_toyota_02",
+            "model3DUrl": "/models/toyota_special/toyota_woven_epalette.glb",
+            "projectionBeamColor": "#00E5FF"
+          }
+        },
+        {
+          "id": "inv_toyota_2030_solid_battery",
+          "date": "2030-04-11",
+          "year": 2030,
+          "title": "Batterie à électrolyte solide & Robotique Welwalk",
+          "category": "Science & Assistance Humaine",
+          "summary": "Déploiement massif des batteries solides à recharge ultra-rapide couplé aux exosquelettes robotisés d'assistance à la marche et au vieillissement.",
+          "inventorIds": ["inv_kaizen_solid_team"],
+          "companyId": "comp_toyota",
+          "hologramDisplay": {
+            "wallCanvasId": "tableau_toyota_03",
+            "model3DUrl": "/models/toyota_special/toyota_solid_battery_welwalk.glb",
+            "projectionBeamColor": "#FFFFFF"
+          }
+        },
+        {
+          "id": "inv_toyota_2042_usine_circulaire",
+          "date": "2042-07-04",
+          "year": 2042,
+          "title": "L'usine circulaire intégrale (TPS Zéro Déchet)",
+          "category": "Climat & Industrie",
+          "summary": "Une usine où rien n'est jeté : chaque chute, chaque machine, chaque produit en fin de vie redevient matière première. Le déchet est traité comme un défaut de conception, et toute la production industrielle se réorganise.",
+          "inventorIds": ["inv_tps_circular_team"],
+          "companyId": "comp_toyota",
+          "hologramDisplay": {
+            "wallCanvasId": "tableau_toyota_04",
+            "model3DUrl": "/models/toyota_special/toyota_circular_factory.glb",
+            "projectionBeamColor": "#E60012"
+          }
+        }
+      ]
+    }
+  ]
+}
