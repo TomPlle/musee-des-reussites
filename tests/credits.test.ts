@@ -5,8 +5,8 @@ describe('générique de l’équipe', () => {
   it('cite l’établissement et tous les participants, MMI 2 puis MMI 1', () => {
     const blocks = crawlBlocks();
     const text = blocks.map((b) => b.text).join('\n');
-    expect(text).toContain('IUT Gustave Eiffel');
-    expect(text).toContain('Antenne de Meaux');
+    expect(text).toContain('IUT de Marne-la-Vallée');
+    expect(text).toContain('Site de Meaux');
     expect(text).toContain(`Équipe n° ${CREDITS.team}`);
     const names = blocks.filter((b) => b.kind === 'name').map((b) => b.text);
     expect(names).toEqual([...CREDITS.mmi2, ...CREDITS.mmi1]);

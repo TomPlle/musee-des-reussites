@@ -15,15 +15,15 @@ export interface Credits {
 export const CREDITS: Credits = Object.freeze({
   event: "Nuit de l'Info 2026",
   team: TEAM_NUMBER,
-  school: 'IUT Gustave Eiffel',
-  campus: 'Champs-sur-Marne — Antenne de Meaux',
+  school: 'IUT de Marne-la-Vallée',
+  campus: 'Site de Meaux',
   mmi2: ['Tom Pelloile', 'Jérémy Joffin', 'Sarah Thierry', 'Maé Nony', 'Mathias Bara'],
   mmi1: ['Hugo Poupart-Millet', 'Jade Da Costa Moura']
 });
 
 /** Mentions légales, en fin de générique. */
 export const LEGAL_NOTICE: readonly string[] = Object.freeze([
-  "Éditeur : équipe n° " + TEAM_NUMBER + " de la Nuit de l'Info 2026, étudiants MMI de l'IUT Gustave Eiffel. Projet étudiant non commercial, réalisé dans le cadre du concours.",
+  "Éditeur : équipe n° " + TEAM_NUMBER + " de la Nuit de l'Info 2026, étudiants MMI de l'IUT de Marne-la-Vallée, site de Meaux. Projet étudiant non commercial, réalisé dans le cadre du concours.",
   'Hébergement : GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.',
   "Données personnelles : le site ne collecte ni ne conserve aucune donnée et ne dépose aucun cookie. Les champs de connexion de l'introduction sont fictifs : rien n'y est enregistré. L'hébergeur peut tenir des journaux techniques (adresse IP) nécessaires au service.",
   "Propriété intellectuelle : textes, code et modèles 3D sont l'œuvre de l'équipe. Textures et éclairage d'ambiance : Poly Haven, licence CC0.",
